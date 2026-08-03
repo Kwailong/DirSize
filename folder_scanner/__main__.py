@@ -1,11 +1,10 @@
 
 import argparse
 from pathlib import Path
-from scanner import FolderScanner
+from .scanner import FolderScanner
 
 
 def parse_arguments():
-
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--target", 
@@ -45,8 +44,6 @@ def parse_arguments():
             parser.error(
                 "Either provide --target and --output, or use --gui"
             )
-    
-
 
 
     return args
@@ -61,7 +58,13 @@ def main():
 
     if args.gui:
         target_folder = FolderScanner.select_folder()
+        if not target_folder:
+            print("Invalid Folder Selected...")
+            return
         output_folder = FolderScanner.select_folder()
+        if not output_folder:
+            print("Invalid Folder Selected...")
+            return
     else:
         target_folder = args.target
         output_folder = args.output
@@ -71,17 +74,6 @@ def main():
     if not target_folder:
         print("No target Selected")
         return
-
-
-
-
-
-       
-
-
-     
-   
-
 
     scanner = FolderScanner(target_folder, output_folder)
     scanner.scan()
